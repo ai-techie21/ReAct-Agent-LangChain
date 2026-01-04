@@ -7,7 +7,7 @@ from langchain_core.prompts import PromptTemplate
 from langchain_core.tools import tool, render_text_description, Tool
 from langchain_openai import ChatOpenAI
 
-from callbacks import AgentCallbackHandler
+from shared.callbacks import AgentCallbackHandler
 
 load_dotenv()
 
@@ -36,9 +36,9 @@ if __name__ == "__main__":
     Answer the following questions as best you can. You have access to the following tools:
 
     {tools}
-    
+
     Use the following format:
-    
+
     Question: the input question you must answer
     Thought: you should always think about what to do
     Action: the action to take, should be one of [{tool_names}]
@@ -47,9 +47,9 @@ if __name__ == "__main__":
     ... (this Thought/Action/Action Input/Observation can repeat N times)
     Thought: I now know the final answer
     Final Answer: the final answer to the original input question
-    
+
     Begin!
-    
+
     Question: {input}
     Thought: {agent_scratchpad}
     """
@@ -68,13 +68,13 @@ if __name__ == "__main__":
     intermediate_steps = []
 
     agent = (
-        {
-            "input": lambda x: x["input"],
-            "agent_scratchpad": lambda x: format_log_to_str(x["agent_scratchpad"]),
-        }
-        | prompt
-        | llm
-        | ReActSingleInputOutputParser()
+            {
+                "input": lambda x: x["input"],
+                "agent_scratchpad": lambda x: format_log_to_str(x["agent_scratchpad"]),
+            }
+            | prompt
+            | llm
+            | ReActSingleInputOutputParser()
     )
 
     """Langchain output parser parse the agent response after each step and returns the object of either
